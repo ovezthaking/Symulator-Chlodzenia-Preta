@@ -170,15 +170,9 @@ function czesc_3
         Tb0_p = pomiary(p, 1); Tw0_p = pomiary(p, 2); mw_p = pomiary(p, 3);
         t_p   = pomiary(p, 4); Tb_eks = pomiary(p, 5);
         idx   = round(t_p / dt) + 1;
-
-        [~, Tb_c, ~] = symulator(h_const, ...
-            A, mb, mw_p, cb, cw, [Tb0_p; Tw0_p], [0, 5], dt);
-        [~, Tb_m, ~] = symulator(h_approx, ...
-            A, mb, mw_p, cb, cw, [Tb0_p; Tw0_p], [0, 5], dt);
-        [~, Tb_s, ~] = symulator(h_spline, ...
-            A, mb, mw_p, cb, cw, [Tb0_p; Tw0_p], [0, 5], dt);
-
         Tw_eks = pomiary(p, 6);
+
+        
         [~, Tb_c, Tw_c] = symulator(h_const, ...
             A, mb, mw_p, cb, cw, [Tb0_p; Tw0_p], [0, 5], dt);
         [~, Tb_m, Tw_m] = symulator(h_approx, ...
