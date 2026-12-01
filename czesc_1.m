@@ -28,9 +28,9 @@ function czesc_1
     figure('Name', 'Czesc 1 - Przebieg bazowy', 'Position', [100, 100, 850, 500]);
     hold on; box on; grid on;
     plot(t_mpu, Tb_mpu, '-x', 'Color', [0, 0.4470, 0.7410], 'LineWidth', 1.2, ...
-        'MarkerSize', 6, 'DisplayName', 'T_b(t) - Zmodyfikowany Euler (dt = 0.05 s)');
+        'MarkerSize', 6, 'DisplayName', 'T_b(t) - Ulepszony Euler (dt = 0.05 s)');
     plot(t_mpu, Tw_mpu, '-o', 'Color', [0.8500, 0.3250, 0.0980], 'LineWidth', 1.2, ...
-        'MarkerSize', 6, 'DisplayName', 'T_w(t) - Zmodyfikowany Euler (dt = 0.05 s)');
+        'MarkerSize', 6, 'DisplayName', 'T_w(t) - Ulepszony Euler (dt = 0.05 s)');
     plot(t_mpe, Tb_mpe, 'b--', 'LineWidth', 1.1, 'DisplayName', 'T_b(t) - Prosty Euler (dt = 0.05 s)');
     plot(t_23, T_23(:, 1), 'g:', 'LineWidth', 1.4, 'DisplayName', 'T_b(t) - Wbudowany ode23');
     plot(t_45, T_45(:, 1), 'k:', 'LineWidth', 1.5, 'DisplayName', 'T_b(t) - Wbudowany ode45');

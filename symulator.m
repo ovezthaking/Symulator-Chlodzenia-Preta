@@ -11,8 +11,8 @@ function [t, Tb, Tw] = symulator(h, A, mb, mw, cb, cw, T0, interval, dt, metoda)
     %   T0        - warunek początkowy [Tb(0); Tw(0)]
     %   interval  - przedział czasu [t_start, t_end]
     %   dt        - krok całkowania [s]
-    %   metoda    - 'euler' lub 'euler_modified' 
-    %               (domyślnie 'euler_modified')
+    %   metoda    - 'euler' lub 'euler_improved' 
+    %               (domyślnie 'euler_improved')
     % Wyjście:
     %   t         - wektor chwil czasowych [s]
     %   Tb        - przebieg temperatury pręta [st. C]
