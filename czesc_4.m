@@ -37,7 +37,7 @@ function czesc_4
             historia(i, 2), historia(i, 3));
     end
 
-    fprintf("\nWyznaczona minimalna masa oleju: mw = %f kg\n", mw_final);
+    fprintf("\nWyznaczona minimalna masa oleju: mw = %.10f kg\n", mw_final);
 
     % Wykres
     [t, Tb_final, Tw_final] = symulator(h, A, mb, mw_final, cb, ...

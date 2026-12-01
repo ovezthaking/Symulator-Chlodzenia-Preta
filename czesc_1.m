@@ -52,7 +52,7 @@ function czesc_1
     czasy_odczytu = [2, 3, 4, 5];
     dt_sim = 0.001;
 
-    fprintf('\n--- WYNIKI SYMULACJI DLA WARIANTÓW Z EKSPERYMENTU ---\n');
+    fprintf('\nWYNIKI SYMULACJI DLA WARIANTÓW Z EKSPERYMENTU\n');
     for i = 1:size(przypadki, 1)
         Tb0_i = przypadki(i, 1);
         Tw0_i = przypadki(i, 2);
@@ -138,7 +138,7 @@ function czesc_1
     hold off;
 
 
-    fprintf('\n--- ANALIZA DOKŁADNOŚCI METOD W ZALEŻNOŚCI OD KROKU dt ---\n');
+    fprintf('\nANALIZA DOKŁADNOŚCI METOD W ZALEŻNOŚCI OD KROKU dt\n');
     kroki_err = [0.1, 0.05, 0.02, 0.01, 0.001];
     for dt_e = kroki_err
         [te, Tb_e, ~]  = symulator(h, A, mb, mw, cb, cw, T0, interval, dt_e, ...
@@ -153,5 +153,43 @@ function czesc_1
         fprintf(['dt = %.3f s -> Max błąd Euler prosty = %7.4f st.C | ' ...
             'Euler ulepszony = %7.4f st.C\n'], ...
             dt_e, err_e, err_u);
+    end
+
+    % Analiza wrazliwosci w fazie dynamicznej (t = 0.5 s, zaburzenie +1%)
+    eps = 0.01;
+    t_dyn = 0.5;
+    [~, Tb_ref_vec, ~] = symulator(h, A, mb, mw, ...
+        cb, cw, T0, [0, t_dyn], dt_sim);
+    Tb_ref = Tb_ref_vec(end);
+
+    nazwy_p = {'h', 'A', 'mb', 'cb', 'mw', 'cw', 'Tb(0)', 'Tw(0)'};
+    [~, Tb_h,   ~] = symulator(h*(1+eps), A, mb, ...
+        mw, cb, cw, T0, [0, t_dyn], dt_sim);
+    [~, Tb_A,   ~] = symulator(h, A*(1+eps), mb, ...
+        mw, cb, cw, T0, [0, t_dyn], dt_sim);
+    [~, Tb_mb,  ~] = symulator(h, A, mb*(1+eps), ...
+        mw, cb, cw, T0, [0, t_dyn], dt_sim);
+    [~, Tb_cb,  ~] = symulator(h, A, mb, mw, ...
+        cb*(1+eps), cw, T0, [0, t_dyn], dt_sim);
+    [~, Tb_mw,  ~] = symulator(h, A, mb, mw*(1+eps), ...
+        cb, cw, T0, [0, t_dyn], dt_sim);
+    [~, Tb_cw,  ~] = symulator(h, A, mb, mw, cb, ...
+        cw*(1+eps), T0, [0, t_dyn], dt_sim);
+    [~, Tb_Tb0, ~] = symulator(h, A, mb, mw, cb, ...
+        cw, [T0(1)*(1+eps); T0(2)], [0, t_dyn], dt_sim);
+    [~, Tb_Tw0, ~] = symulator(h, A, mb, mw, cb, ...
+        cw, [T0(1); T0(2)*(1+eps)], [0, t_dyn], dt_sim);
+
+    Tb_zab = [Tb_h(end), Tb_A(end), Tb_mb(end), Tb_cb(end), ...
+        Tb_mw(end), Tb_cw(end), Tb_Tb0(end), Tb_Tw0(end)];
+
+    fprintf(['\nANALIZA WRAZLIWOSCI W FAZIE DYNAMICZNEJ' ...
+        '(t = %.1f s, +1%%)\n'], t_dyn);
+    fprintf('Tb_ref = %.4f st.C\n', Tb_ref);
+    for i = 1:length(nazwy_p)
+        dTb = Tb_zab(i) - Tb_ref;
+        cond_p = abs(dTb / Tb_ref) / eps;
+        fprintf('%6s, Tb_zab = %8.4f, dTb = %+8.4f, cond = %.4f\n', ...
+            nazwy_p{i}, Tb_zab(i), dTb, cond_p);
     end
 end
