@@ -50,7 +50,7 @@ function czesc_4
 
     plot(t, Tb_final, "LineWidth", 1.4, "DisplayName", "T_b(t) -" + ...
         "temperatura pręta");
-    plot(t, Tw_final, "LineWidth", 1.4, "DisplayName", "T_b(t) -" + ...
+    plot(t, Tw_final, "LineWidth", 1.4, "DisplayName", "T_w(t) -" + ...
         "temperatura oleju");
     plot(t_cel, Tb_cel, "o", "DisplayName",sprintf(['Cel: (%.1f s, ' ...
         '%d^\\circC)'], t_cel, Tb_cel) ,"Color", "k", ...
@@ -95,15 +95,17 @@ function czesc_4
         , mb, cb*(1+eps), cw, T0, t_cel, dt);
     Tb_cw = oblicz_Tb_koncowe(mw_final, h, A ...
         , mb, cb, cw*(1+eps), T0, t_cel, dt);
+    Tb_mw = oblicz_Tb_koncowe(mw_final*(1+eps), ...
+        h, A, mb, cb, cw, T0, t_cel, dt);
 
-    nazwy = ["A"; "mb"; "cb"; "cw"];
-    Tb_eps = [Tb_A, Tb_mb, Tb_cb, Tb_cw];
+    nazwy = ["A"; "mb"; "cb"; "cw"; "mw"];
+    Tb_eps = [Tb_A, Tb_mb, Tb_cb, Tb_cw, Tb_mw];
 
     fprintf('ANALIZA WRAŻLIWOŚCI (+1%%)\n');
     fprintf('Parametr | Tb zaburzone | dTb | wsp. uwarunkowania\n');
     for i=1:length(nazwy)
         dTb = Tb_eps(i) - Tb_ref;
-        cond = abs(dTb - Tb_ref)/eps;
+        cond = abs(dTb / Tb_ref)/eps;
         fprintf('%s | %f | %f | %f\n', nazwy(i), Tb_eps(i), dTb, cond);
     end
 end
