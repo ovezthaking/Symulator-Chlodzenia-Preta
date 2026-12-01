@@ -26,7 +26,7 @@ Wymianę ciepła opisuje układ dwóch sprzężonych równań różniczkowych zw
 
 $$
 \begin{cases}
-\dfrac{dT_b}{dt} = -\dfrac{h A}{m_b c_b} \left( T_b - T_w \right) \\[8pt]
+\dfrac{dT_b}{dt} = -\dfrac{h A}{m_b c_b} \left( T_b - T_w \right) \\
 \dfrac{dT_w}{dt} = \dfrac{h A}{m_w c_w} \left( T_b - T_w \right)
 \end{cases}
 $$
