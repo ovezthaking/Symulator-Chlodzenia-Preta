@@ -208,6 +208,46 @@ function czesc_3
         '(Max: %.4f st.C)\n'], mean(err_mnk_w),   max(err_mnk_w));
     fprintf(['  Splajn      : %.4f st.C ' ...
         '(Max: %.4f st.C)\n'], mean(err_spl_w),   max(err_spl_w));
+
+    % Wykres roznicowy dla 4 wybranych przypadkow chlodzenia
+    przypadki_3 = [
+        1200, 25,  2.5;
+        800, 25,  2.5;
+        1100, 70,  2.5;
+        1100, 70, 10.0
+        ];
+
+    figure('Name', 'Czesc 3 - Roznica MNK vs stale h dla roznych przypadkow', ...
+        'Position', [200, 200, 900, 500]);
+    hold on; box on; grid on;
+    kolory = lines(size(przypadki_3, 1));
+
+    for i = 1:size(przypadki_3, 1)
+        Tb0_i = przypadki_3(i, 1);
+        Tw0_i = przypadki_3(i, 2);
+        mw_i  = przypadki_3(i, 3);
+
+        [ti, Tb_c, ~] = symulator(h_const,  A, mb, ...
+            mw_i, cb, cw, [Tb0_i; Tw0_i], [0, 5], dt);
+        [~,  Tb_m, ~] = symulator(h_approx, A, mb, ...
+            mw_i, cb, cw, [Tb0_i; Tw0_i], [0, 5], dt);
+
+        diff_i = Tb_m - Tb_c;
+        plot(ti, diff_i, 'Color', kolory(i, :), ...
+            'LineWidth', 1.5, 'DisplayName', ...
+            sprintf(['T_{b0}=%d^\\circC, T_{w0}=%d^\\circC, ' ...
+            'm_w=%.1f kg'], Tb0_i, Tw0_i, mw_i));
+    end
+
+    yline(0, 'k--', 'HandleVisibility', 'off');
+    xlim([0, 3.0]); ylim([-32, 2]);
+    xlabel('t [s]', 'FontSize', 13);
+    ylabel(['\DeltaT_b(t) = T_b^{MNK}(t) - ' ...
+        'zT_b^{stale h=160}(t) [^\circC]', 'FontSize', 13]);
+    title(['Wplyw nieliniowosci h(\DeltaT) na ' ...
+        'temperature preta dla roznych przypadkow'], 'FontSize', 13);
+    legend('Location', 'southeast', 'FontSize', 13);
+    hold off;
 end
 
 function [x, y] = generuj_wezly_rownoodlegle(x_tab, y_tab, hx)
