@@ -243,7 +243,7 @@ function czesc_3
     xlim([0, 3.0]); ylim([-32, 2]);
     xlabel('t [s]', 'FontSize', 13);
     ylabel(['\DeltaT_b(t) = T_b^{MNK}(t) - ' ...
-        'zT_b^{stale h=160}(t) [^\circC]'], 'FontSize', 13);
+        'T_b^{stale h=160}(t) [^\circC]'], 'FontSize', 13);
     title(['Wplyw nieliniowosci h(\DeltaT) na ' ...
         'temperature preta dla roznych przypadkow'], 'FontSize', 13);
     legend('Location', 'southeast', 'FontSize', 13);
