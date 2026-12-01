@@ -92,8 +92,10 @@ Zaimplementowano dwie jawne metody jednokrokowe o liniowej złożoności czasowe
 | $0{,}010$ | $4{,}9455$ | $0{,}0404$ |
 | $0{,}001$ | $0{,}4900$ | $0{,}0004$ |
 
-![Przebieg bazowy](Czesc1Przebiegbazowy.png)
-![Wpływ kroku dt](Czesc1Wplywkrokudt.png)
+![Przebieg bazowy](<img width="3590" height="1839" alt="Czesc1Przebiegbazowy" src="https://github.com/user-attachments/assets/9cf992a7-1060-4c81-b662-a843042d44f6" />
+)
+![Wpływ kroku dt](<img width="3599" height="1838" alt="Czesc1Wplywkrokudt" src="https://github.com/user-attachments/assets/7b596227-8bd3-4390-9f6c-53f3dc57f70e" />
+)
 
 ### Kluczowe wnioski
 * Różnica między obiema metodami staje się wyraźnie zauważalna wizualnie dla $\Delta t \ge 0{,}02\,\text{s}$. Dla kroku $\Delta t = 0{,}001\,\text{s}$ błąd metody ulepszonej wynosi zaledwie $0{,}0004\,^\circ\text{C}$.
@@ -113,7 +115,7 @@ Na podstawie 12 nierównoodległych punktów pomiarowych w zakresie $\Delta T \i
 | Aproksymacja MNK (st. 5) | $2{,}0048$ | $4{,}7903$ | $2{,}8514$ |
 | Funkcja sklejana 3. st. ($h_x = 50$) | $0{,}0047$ | $0{,}0162$ | $0{,}0101$ |
 
-![Porównanie metod w pełnym zakresie](Czesc2MetodyPelny.png)
+![Porównanie metod w pełnym zakresie](<img width="3594" height="1621" alt="Czesc2MetodyPelny" src="https://github.com/user-attachments/assets/ca7af048-3256-4a96-b70e-c5a8330f282d" />)
 
 ### Kluczowe wnioski
 * **Interpolacja Newtona (odrzucona):** wysoki stopień wielomianu i nierównomierne węzły wywołują gwałtowny efekt Rungego między punktami pomiarowymi.
@@ -135,7 +137,8 @@ Zbadano wpływ wyboru modelu $h(\Delta T)$ na przebiegi $T_b(t)$ i $T_w(t)$ (zł
 | **MNK ($m=5$)** | $27{,}5092$ | $6{,}62 \cdot 10^{14}$ | $0{,}0000$ | $2{,}8949$ |
 | **Splajn** | $28{,}1963$ | $6{,}62 \cdot 10^{14}$ | $2{,}8949$ | $0{,}0000$ |
 
-![Wpływ nieliniowości dla różnych przypadków](Czesc3RoznicaPrzypadki.png)
+![Wpływ nieliniowości dla różnych przypadków](<img width="3583" height="1843" alt="Czesc3RoznicaPrzypadki" src="https://github.com/user-attachments/assets/99c92768-df00-47a2-96b7-3c07cbe7b234"/>
+ng)
 
 ### Kluczowe wnioski
 * **Interpolacja Newtona** prowadzi do całkowitej niestabilności numerycznej (`NaN`) wskutek generowania niefizycznych wartości $h(\Delta T)$.
@@ -163,6 +166,7 @@ Wyznaczono minimalną masę oleju chłodzącego $m_w$ potrzebną do schłodzenia
 | $m_w$ | $124{,}093401$ | $-0{,}906599$ | $0{,}7253$ |
 | $c_w$ | $124{,}093401$ | $-0{,}906599$ | $0{,}7253$ |
 
-![Przebieg dla wyznaczonej masy oleju](Czesc4WyznaczenieMasy.png)
+![Przebieg dla wyznaczonej masy oleju](<img width="3597" height="1616" alt="Czesc4WyznaczenieMasy" src="https://github.com/user-attachments/assets/a89a9949-ef1e-4f21-a6a2-1958e4618dd5" />
+)
 
 Problem jest dobrze uwarunkowany ($\max \text{cond} = 0{,}7313 < 1$), a o temperaturze końcowej decydują wyłącznie pojemności cieplne pręta ($m_b c_b$) i oleju ($m_w c_w$).
